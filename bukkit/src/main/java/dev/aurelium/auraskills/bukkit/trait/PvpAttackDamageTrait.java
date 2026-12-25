@@ -32,7 +32,7 @@ public class PvpAttackDamageTrait extends TraitImpl {
         DamageMeta meta = event.getDamageMeta();
         Player player = meta.getAttackerAsPlayer();
         Player target = meta.getTargetAsPlayer();
-        if (player != null & target != null) {
+        if (PvPDamageReductionTrait.isPlayerCombat(player, target)) {
             User user = plugin.getUser(player);
             Trait trait = Traits.PVP_ATTACK_DAMAGE;
             if (!trait.isEnabled()) return;

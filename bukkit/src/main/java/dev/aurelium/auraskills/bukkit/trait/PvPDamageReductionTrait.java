@@ -50,16 +50,22 @@ public class PvPDamageReductionTrait extends TraitImpl {
 
         // LOW to make sure it runs before ability modifiers
         DamageMeta meta = event.getDamageMeta();
-        Player player = meta.getTargetAsPlayer();
+        Player attacker = meta.getAttackerAsPlayer();
         Player target = meta.getTargetAsPlayer();
 
-        if (player != null & target != null) {
-            User user = plugin.getUser(player);
+        if (isPlayerCombat(attacker, target)) {
+            User user = plugin.getUser(target);
             double reduction = user.getEffectiveTraitLevel(Traits.PVP_DAMAGE_REDUCTION);
 
             meta.addDefenseModifier(
                     new DamageModifier((1 - getReductionValue(reduction)) - 1, DamageModifier.Operation.MULTIPLY));
         }
+    }
+
+    static boolean isPlayerCombat(@Nullable Player attacker, @Nullable Player target) {
+        return attacker != null && target != null
+                && !attacker.getUniqueId().equals(target.getUniqueId())
+                && !attacker.hasMetadata("NPC") && !target.hasMetadata("NPC");
     }
 
     public void resetFormula() {
