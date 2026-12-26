@@ -1,5 +1,4 @@
 import com.github.jengelman.gradle.plugins.shadow.tasks.ShadowJar
-import java.util.jar.JarFile
 
 plugins {
     `java-library`
@@ -21,6 +20,8 @@ repositories {
     maven("https://hub.spigotmc.org/nexus/content/repositories/snapshots/")
     maven("https://repo.aikar.co/content/groups/aikar/")
     maven("https://repo.codemc.io/repository/maven-public/")
+    maven("https://repo.codemc.io/repository/maven-releases/")
+    maven("https://repo.codemc.io/repository/maven-snapshots/")
     maven("https://repo.extendedclip.com/content/repositories/placeholderapi/")
     maven("https://repo.helpch.at/releases")
     maven("https://repo.tcoded.com/releases")
@@ -29,6 +30,7 @@ repositories {
     maven("https://mvn.lumine.io/repository/maven-public/")
     maven("https://maven.enginehub.org/repo/")
     maven("https://repo.nexomc.com/releases/")
+    maven("https://repo.papermc.io/repository/maven-public/")
     maven("https://repo.fancyinnovations.com/releases")
     mavenLocal()
 }
@@ -36,13 +38,23 @@ repositories {
 dependencies {
     implementation(project(":common"))
     implementation(project(":api-bukkit"))
+    implementation(project(":paper"))
     implementation("co.aikar:acf-paper:0.5.1-SNAPSHOT")
-    implementation("de.tr7zw:item-nbt-api:2.15.7")
+    implementation("de.tr7zw:item-nbt-api:2.16.2")
     implementation("org.bstats:bstats-bukkit:3.0.2")
-    implementation("net.kyori:adventure-text-minimessage:4.25.0")
-    implementation("net.kyori:adventure-platform-bukkit:4.4.1")
     implementation("com.tcoded:FoliaLib:0.5.1")
-    testImplementation("org.mockbukkit.mockbukkit:mockbukkit-v1.21:4.0.0")
+    testImplementation(testFixtures(project(":common")))
+    testImplementation("org.mockbukkit.mockbukkit:mockbukkit-v1.21:4.108.0")
+    testImplementation("io.papermc.paper:paper-api:1.21.11-R0.1-SNAPSHOT")
+    testImplementation("org.slf4j:slf4j-simple:2.0.17")
+    testImplementation("com.mysql:mysql-connector-j:9.3.0")
+    testImplementation(platform("org.junit:junit-bom:5.13.2"))
+    testImplementation("org.junit.jupiter:junit-jupiter")
+    testImplementation("net.kyori:adventure-text-minimessage:4.25.0")
+    testImplementation("net.kyori:adventure-platform-bukkit:4.4.1")
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+    compileOnly("net.kyori:adventure-text-minimessage:5.2.0")
+    compileOnly("net.kyori:adventure-platform-bukkit:4.4.1")
     compileOnly("org.jetbrains:annotations:24.1.0")
     compileOnly("org.spigotmc:spigot-api:26.1-R0.1-SNAPSHOT")
     compileOnly("me.clip:placeholderapi:2.11.6")
@@ -61,6 +73,7 @@ dependencies {
     compileOnly("com.github.Slimefun:Slimefun4:RC-37")
     compileOnly("io.lumine:Mythic-Dist:5.6.1")
     compileOnly("com.nexomc:nexo:1.1.0")
+    compileOnly("com.github.retrooper:packetevents-spigot:2.14.0")
 }
 
 val compiler = javaToolchains.compilerFor {
@@ -82,7 +95,7 @@ tasks {
         relocate("de.tr7zw.changeme.nbtapi", "dev.aurelium.auraskills.nbtapi")
         relocate("org.bstats", "dev.aurelium.auraskills.bstats")
         relocate("com.ezylang.evalex", "dev.aurelium.auraskills.evalex")
-        relocate("net.kyori", "dev.aurelium.auraskills.kyori")
+        relocate("net.kyori.option", "dev.aurelium.auraskills.kyori.option")
         relocate("com.zaxxer.hikari", "dev.aurelium.auraskills.hikari")
         relocate("dev.aurelium.slate", "dev.aurelium.auraskills.slate")
         relocate("org.spongepowered.configurate", "dev.aurelium.auraskills.configurate")

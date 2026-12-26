@@ -119,6 +119,8 @@ public abstract class User {
 
     public abstract boolean hasPermission(String permission);
 
+    public abstract void playSound(String sound, String category, float volume, float pitch);
+
     public int getSkillLevel(Skill skill) {
         return skillLevels.getOrDefault(skill, plugin.config().getStartLevel());
     }
@@ -184,14 +186,17 @@ public abstract class User {
     }
 
     public int resetSkill(Skill skill) {
+        return resetSkill(skill, plugin.config().getStartLevel());
+    }
+
+    public int resetSkill(Skill skill, int targetLevel) {
         int oldLevel = getSkillLevel(skill);
-        int startLevel = plugin.config().getStartLevel();
-        setSkillLevel(skill, startLevel);
+        setSkillLevel(skill, targetLevel);
         setSkillXp(skill, 0);
         plugin.getStatManager().recalculateStats(this);
         plugin.getRewardManager().updatePermissions(this);
-        plugin.getRewardManager().applyRevertCommands(this, skill, oldLevel, startLevel);
-        return startLevel;
+        plugin.getRewardManager().applyRevertCommands(this, skill, oldLevel, targetLevel);
+        return targetLevel;
     }
 
     public UserStats getUserStats() {

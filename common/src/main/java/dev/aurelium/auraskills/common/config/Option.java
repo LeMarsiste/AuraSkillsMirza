@@ -89,6 +89,7 @@ public enum Option {
     DAMAGE_HOLOGRAMS_SCALING("damage_holograms.scaling", OptionType.BOOLEAN),
     DAMAGE_HOLOGRAMS_DECIMAL_MAX("damage_holograms.decimal.max_amount", OptionType.INT),
     DAMAGE_HOLOGRAMS_DECIMAL_LESS_THAN("damage_holograms.decimal.display_when_less_than", OptionType.INT),
+    DAMAGE_HOLOGRAMS_MIN_DAMAGE("damage_holograms.min_damage", OptionType.DOUBLE),
     DAMAGE_HOLOGRAMS_OFFSET_X("damage_holograms.offset.x", OptionType.DOUBLE),
     DAMAGE_HOLOGRAMS_OFFSET_Y("damage_holograms.offset.y", OptionType.DOUBLE),
     DAMAGE_HOLOGRAMS_OFFSET_Z("damage_holograms.offset.z", OptionType.DOUBLE),
@@ -109,6 +110,7 @@ public enum Option {
     CHECK_BLOCK_REPLACE_ENABLED("check_block_replace.enabled", OptionType.BOOLEAN),
     DISABLE_IN_CREATIVE_MODE("disable_in_creative_mode", OptionType.BOOLEAN),
     ON_DEATH_RESET_SKILLS("on_death.reset_skills", OptionType.BOOLEAN),
+    ON_DEATH_SKILL_LOSS_PERCENT("on_death.skill_loss_percent", OptionType.INT),
     ON_DEATH_RESET_XP("on_death.reset_xp", OptionType.BOOLEAN),
     ON_DEATH_RESET_XP_RATIO("on_death.reset_xp_ratio", OptionType.DOUBLE),
     AUTO_SAVE_ENABLED("auto_save.enabled", OptionType.BOOLEAN),
@@ -162,6 +164,16 @@ public enum Option {
     SOURCE_GRINDSTONE_BLOCKED_ENCHANTS("source.grindstone.blocked_enchants", OptionType.LIST),
     SOURCE_STATISTIC_GAIN_PERIOD_TICKS("source.statistic.gain_period_ticks", OptionType.INT),
     SOURCE_ENTITY_GIVE_ALCHEMY_ON_POTION_COMBAT("source.entity.give_alchemy_on_potion_combat", OptionType.BOOLEAN),
+    // Command options
+    COMMANDS_MANA_ENABLED("commands.mana.enabled", OptionType.BOOLEAN),
+    COMMANDS_MANA_ALIASES("commands.mana.aliases", OptionType.LIST),
+    COMMANDS_SKILLS_ENABLED("commands.skills.enabled", OptionType.BOOLEAN),
+    COMMANDS_SKILLS_ALIASES("commands.skills.aliases", OptionType.LIST),
+    COMMANDS_SKILLS_TOGGLE_ALIASES("commands.skills.toggle.aliases", OptionType.LIST),
+    COMMANDS_SKILLS_TOP_ALIASES("commands.skills.top.aliases", OptionType.LIST),
+    COMMANDS_SKILLS_RANK_ALIASES("commands.skills.rank.aliases", OptionType.LIST),
+    COMMANDS_STATS_ENABLED("commands.stats.enabled", OptionType.BOOLEAN),
+    COMMANDS_STATS_ALIASES("commands.stats.aliases", OptionType.LIST),
     // Menu options
     MENUS_LORE_WRAPPING_WIDTH("menus.lore_wrapping_width", OptionType.INT),
     MENUS_PLACEHOLDER_API("menus.placeholder_api", OptionType.BOOLEAN),
@@ -174,6 +186,8 @@ public enum Option {
     AUTOMATIC_BACKUPS_ENABLED("automatic_backups.enabled", OptionType.BOOLEAN),
     AUTOMATIC_BACKUPS_MINIMUM_INTERVAL_HOURS("automatic_backups.minimum_interval_hours", OptionType.DOUBLE),
     AUTOMATIC_BACKUPS_MAX_USERS("automatic_backups.max_users", OptionType.INT),
+    AUTOMATIC_BACKUPS_DELETE_OLD_BACKUPS("automatic_backups.delete_old_backups", OptionType.BOOLEAN),
+    AUTOMATIC_BACKUPS_DELETE_OLDER_THAN_DAYS("automatic_backups.delete_older_than_days", OptionType.INT),
     SAVE_BLANK_PROFILES("save_blank_profiles", OptionType.BOOLEAN);
 
     private final String path;

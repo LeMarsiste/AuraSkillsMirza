@@ -60,6 +60,8 @@ hooks:
     prevent_regular_xp: false
   Nexo:
     enabled: true
+  packetevents:
+    enabled: true
 action_bar:
   enabled: true
   idle: true
@@ -155,6 +157,7 @@ enable_roman_numerals: false
 damage_holograms:
   enabled: true
   scaling: true
+  min_damage: 0.1
   decimal:
     display_when_less_than: 1
     max_amount: 1
@@ -192,6 +195,7 @@ data_validation:
   correct_over_max_level: false
 on_death:
   reset_skills: false
+  skill_loss_percent: 100
   reset_xp: false
   reset_xp_ratio: 0
 auto_save:
@@ -267,6 +271,30 @@ source:
     gain_period_ticks: 12000
   entity:
     give_alchemy_on_potion_combat: false
+commands:
+  mana:
+    enabled: true
+    aliases:
+    - mana
+  skills:
+    enabled: true
+    aliases:
+    - skills
+    - sk
+    - skill
+    toggle:
+      aliases:
+      - abtoggle
+    top:
+      aliases:
+      - skilltop
+    rank:
+      aliases:
+      - skillrank
+  stats:
+    enabled: true
+    aliases:
+    - stats
 menus:
   lore_wrapping_width: 43
   placeholder_api: true
@@ -283,6 +311,8 @@ automatic_backups:
   enabled: true
   minimum_interval_hours: 24
   max_users: 50000
+  delete_old_backups: false
+  delete_older_than_days: 7
 save_blank_profiles: false
 experimental:
   optimize_leaderboard_updating: false
